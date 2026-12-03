@@ -16,13 +16,22 @@ server {
 	listen 443 ssl http2;
 	listen [::]:443 ssl http2;
 
-	root /home/winterwell/winterstein.me.uk/web;
+	root /home/winterwell/winterstein.me.uk/_site;
 	index index.html;
 
     expires $expires;
 
 	location = /cards {
 			return 301 /repressed-nature/index.html;
+	}
+
+	# honeymoon photos moved; keep old links working
+	location ^~ /honeymoon/ {
+			return 301 /images$request_uri;
+	}
+
+	location = /abstracts.htm {
+			return 301 /academic/abstracts.htm;
 	}
 
 	location / {
