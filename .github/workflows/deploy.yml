@@ -49,3 +49,12 @@ jobs:
             --rsync-path="mkdir -p '$DEPLOY_DIR' && rsync" \
             -e "ssh -i ~/.ssh/id_deploy" \
             _site/ "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_DIR/"
+
+      # Copies the file only: it does not install it or reload nginx
+      - name: Copy nginx config to server
+        run: |
+          CONFIG_DIR="$(dirname "$DEPLOY_DIR")/config"
+          rsync -lz --checksum \
+            --rsync-path="mkdir -p '$CONFIG_DIR' && rsync" \
+            -e "ssh -i ~/.ssh/id_deploy" \
+            config/winterstein.me.uk.nginx "$DEPLOY_USER@$DEPLOY_HOST:$CONFIG_DIR/"
