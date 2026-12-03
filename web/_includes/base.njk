@@ -1,0 +1,82 @@
+{% set keywords = keywords or "mathematics, science, writing, AI, artificial intelligence, games, consultancy" %}{% set breadcrumb = breadcrumb or "<a href='/'>home</a> / " %}{% set copyright = copyright or "&copy; Daniel Winterstein 1998-2026" %}<html>
+<head>
+<meta charset="utf-8">
+<title>{{ title | safe }}</title>
+ <meta name="keywords" content="{{ keywords | safe }}">
+{% if extraHead %}{{ extraHead | safe }}{% endif %}
+<script language="javascript">
+
+// Write an email address - should foil spambots
+function email(a,b) {
+   if (!b) {
+      document.write(a);
+      return;
+   }
+   var e = a+'@'+b;
+   document.write("<a href='mailto:"+e+"'>"+e+"</a>");
+}
+
+</script>
+</head>
+<body background='/images/bg_strip.gif' bgcolor=#ffffec text='#000000' link='#336699' vlink='#336699' alink='#336699'>
+
+<a name="page_top">
+
+<table border="0" width="100%">
+
+<tr valign=top>
+
+<td valign="top" style="width:130px;">
+<img src="/images/spacer.gif" width="130" height="1" vspacing="0" border="0">
+<img src="/images/spacer.gif" width="1" height="80" vspacing="0" border="0">
+</td>
+<td colspan="2">
+<br><br><br>
+{{ breadcrumb | safe }}
+<h3>{{ title | safe }}</h3><br>
+
+</td></tr>
+
+<tr bgcolor="336699" height="5" valign="top"><td colspan="3" bgcolor="336699" height="5">
+<img src="/images/spacer.gif" width=10 height=5 vspacing=0 border=0>
+</td></tr>
+
+<tr>
+     <td style="width:130px; min-height:500px;"><img src="/images/spacer.gif" width="100" height="500" vspacing=0> </td>
+     <td valign="top">
+<br><br>
+
+{{ content | safe }}
+
+   <br><br><center>
+   <prev>&nbsp;&nbsp;<a href="#page_top">top</a>&nbsp;&nbsp;<next>
+   </center>
+<br><hr>
+
+<table>
+
+
+<!-- *COMMENTS* -->
+</table>
+
+<br><hr>
+<font size=-1>{{ copyright | safe }}</font>
+
+</td><td valign=top>
+<br><br>
+
+{{ links | safe }}
+
+<p style='font-size:80%;'>
+This is a personal <br>
+site. For Daniel's <br>
+business activities, <br>
+please see:<br>
+<a href='https://www.winterwell.com'>Winterwell</a>.
+</p>
+
+</td>
+</tr></table>
+
+
+</body>

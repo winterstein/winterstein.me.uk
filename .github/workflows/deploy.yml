@@ -1,0 +1,51 @@
+# Build the Eleventy site and rsync it to the web server.
+# Needs the repository secret DEPLOY_SSH_KEY: a private key whose public half
+# is in the deploy user's ~/.ssh/authorized_keys on the server.
+name: Deploy
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+
+env:
+  DEPLOY_HOST: 65.109.140.6
+  DEPLOY_USER: winterwell
+  DEPLOY_DIR: /home/winterwell/winterstein.me.uk/_site
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build:site
+
+      - name: Set up SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          install -m 700 -d ~/.ssh
+          (umask 077; printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/id_deploy)
+          echo "$DEPLOY_HOST ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKIltkdVa1oiZw8D7As2xiCXm6qgVeLHCV7qKJ4bKoiu" >> ~/.ssh/known_hosts
+
+      # --checksum: a fresh checkout gives every file a new timestamp
+      - name: Copy to server
+        run: |
+          rsync -rlz --checksum --delete \
+            --rsync-path="mkdir -p '$DEPLOY_DIR' && rsync" \
+            -e "ssh -i ~/.ssh/id_deploy" \
+            _site/ "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_DIR/"
